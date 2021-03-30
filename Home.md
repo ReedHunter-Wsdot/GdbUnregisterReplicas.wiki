@@ -45,6 +45,22 @@ If new libraries are required then you must click [manage environments] and then
 	   problem happens, click the refresh button and the list of installed 
 	   vs available libraries will update.
 
+**Setup the path environment variable for the service account.**
+
+The service account that will run the python script will need to have its path include the location of the python executable. Steps to set this up are ...
+1. Login as the service account to the machine that will execute the python script.
+2. In the Windows start search textbook, type "environment variables" and select "Edit the system environment variables".  If you do not have administrative privileges, you will need to instead select "Edit environment variables for your account", which will take you to step 4 below.
+3. In the "Advanced" tab of the "System Properties" dialog that shows up, click on the [Environment Variables ...] button.
+4. In the "user variables for <account name>" section of the "Environment Variables" dialog, select "Path" and then the [Edit...] button.
+5. Click [Edit] to update the path variable.  In order for python to work, you need to have three locations added:
+a. the folder containing python.exe you setup above
+b. the \lib\site-packages sub-folder, and
+c. the \Scripts sub-folder.
+As an example, the path of the Qa environment was changed to ...
+%USERPROFILE%\AppData\Local\Microsoft\WindowsApps;C:\_dev\pythonEnvs\arcgispro-py3-clone-2-7;C:\_dev\pythonEnvs\arcgispro-py3-clone-2-7\Lib\site-packages;C:\_dev\pythonEnvs\arcgispro-py3-clone-2-7\Scripts
+
+
+
 **Deploy the python script to a designated folder on the application server.**
 
 Take note of the folder where the script is deployed, and this will be one of the configuration settings when creating the scheduled task.
