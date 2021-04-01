@@ -92,3 +92,24 @@ Enter a trigger for the time(s) when the script will be run.
 
 9. Test the Task.  This can be done by assigning a one time start time that is just a few minutes in the future.  
    * The standard output of the script will not be available.  Look to the data output of the script and to the "last run result" column of the main task scheduler UI to view the results of the task.
+
+
+** The Advantages of Using a Batch Script **
+
+One of the challenges of testing a scheduled task is that standard output is not available.  If your script fails for some reason, the most efficient way to debug the problem is to be logged in to the deployment computer as the service account, and run the script in a development environment.  
+
+Once the script is deployed however, the Task Scheduler will give no standard out information from a script, and will only provide part of the last error information.  To see a bigger picture of what's happening in the script, it's possible in windows to redirect standard out and error output into a file.  Adding such commands to a batch script, and then setting the trigger of a scheduled task to execute that batch script has the advantage of allowing viewing of all the standard output and error output of the script's previous run in a text file.
+
+An example of such as script is as follows:
+cd "E:\Jobs\TrueUps"
+date /t > Output.txt
+time /t >> Output.txt
+"E:\ArcGIS\Pro\bin\Python\envs\arcgispro-py3-TrueUps-clone\python.exe" .\TrueUpFromSqlServer.py >> Output.txt 2>&1
+
+
+
+## Troubleshooting
+
+** Access Denied error **
+
+Allowing a service to execute python scripts is a potential security risk.  
